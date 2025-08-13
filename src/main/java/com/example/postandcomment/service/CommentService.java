@@ -8,6 +8,8 @@ import java.util.Optional;
 public interface CommentService {
     List<Comment> findAll();
     Optional<Comment> findById(Long id);
-    Comment save(Comment comment);
+    Comment save(Long postId, Comment comment);
     void deleteById(Long id);
+
+    List<Comment> findByPostId(Long postId);
 }

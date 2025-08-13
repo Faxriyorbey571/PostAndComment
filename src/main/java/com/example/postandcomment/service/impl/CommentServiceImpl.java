@@ -27,12 +27,17 @@ public class CommentServiceImpl implements CommentService {
     }
 
     @Override
-    public Comment save(Comment comment) {
+    public Comment save(Long postId, Comment comment) {
         return commentRepository.save(comment);
     }
 
     @Override
     public void deleteById(Long id) {
         commentRepository.deleteById(id);
+    }
+
+    @Override
+    public List<Comment> findByPostId(Long postId) {
+        return List.of();
     }
 }

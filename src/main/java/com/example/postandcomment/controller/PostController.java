@@ -41,7 +41,7 @@ public class PostController {
     public ResponseEntity<Comment> addComment(@PathVariable Long postId, @RequestBody Comment comment) {
         return postService.findById(postId).map(post -> {
             comment.setPost(post);
-            Comment savedComment = commentService.save(comment);
+            Comment savedComment = commentService.save(postId, comment);
             return ResponseEntity.ok(savedComment);
         }).orElse(ResponseEntity.notFound().build());
     }
